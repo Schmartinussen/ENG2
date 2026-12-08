@@ -142,8 +142,9 @@ code{background:var(--code); padding:1px 4px; border-radius:3px; font-size:11px}
 
 <div class="bar">
   <span style="font-size:12.5px;color:var(--muted)">Zoom</span>
-  <input type="range" id="zoom" min="0.35" max="6" step="0.05" value="1">
+  <input type="range" id="zoom" min="0.35" max="10" step="0.05" value="1">
   <button id="fitUnit">Unit 1</button>
+  <button id="fitUnit2">Unit 2</button>
   <button id="fitAll">Fit all</button>
   <label class="ck"><input type="checkbox" id="cWires" checked> unlock lines</label>
   <label class="ck"><input type="checkbox" id="cReplies" checked> reply arrows</label>
@@ -935,7 +936,7 @@ function drawWires(){
 const zoomEl=document.getElementById('zoom');
 function avail(){ return Math.max(320, scroll.clientWidth || window.innerWidth || 900); }
 function setZoom(v, focusYear){
-  v = Math.min(6, Math.max(0.35, v || 1));
+  v = Math.min(10, Math.max(0.35, v || 1));  // 10, not 6, since 8 Dec: Unit 2 is 150 crowded years
   const before = focusYear!=null ? PAD+LEFT+(focusYear-MINY)*pxPerYear - scroll.scrollLeft : null;
   pxPerYear = v; zoomEl.value = v; render();
   if(before!=null) scroll.scrollLeft = PAD+LEFT+(focusYear-MINY)*pxPerYear - before;
@@ -953,6 +954,16 @@ function fitUnit(){
 }
 document.getElementById('fitAll').addEventListener('click', fitAll);
 document.getElementById('fitUnit').addEventListener('click', fitUnit);
+// Unit 2 (added 8 Dec): the Scramble to now — Berlin 1884, Conrad, Nigeria, Achebe and Heaney 1975, Habila 2010.
+// It starts at 1880, so the UK 1707 and 1801 decisions sit to the left: scroll for them.
+function fitUnit2(){
+  // 1880 at the left edge, the right edge of the wall at the right (Brexit 2016 is the last card):
+  // the wall ends at MAXY, so frame to MAXY rather than letting the scroll run out and slide back.
+  const from = 1880;
+  setZoom((avail()-PAD-20)/(MAXY-from));
+  scroll.scrollLeft = Math.max(0, PAD+LEFT+(from-MINY)*pxPerYear - 20);
+}
+document.getElementById('fitUnit2').addEventListener('click', fitUnit2);
 let open=false;
 document.getElementById('expand').addEventListener('click', e=>{
   open=!open;
@@ -975,7 +986,7 @@ function sizeStage(){
 }
 window.addEventListener('resize', ()=>{sizeStage(); drawWires();});
 sizeStage();
-requestAnimationFrame(()=>{ sizeStage(); fitUnit(); });
+requestAnimationFrame(()=>{ sizeStage(); fitUnit2(); });  // opens on the current unit (Unit 2 since 8 Dec)
 </script>
 
 </body></html>
