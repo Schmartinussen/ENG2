@@ -334,7 +334,7 @@ $("stats").innerHTML=[
     const q=QUIZZES[+r.dataset.i];
     r.querySelector("title").remove();
     bindTip(r,()=>{cross.setAttribute("x1",x(q.week));cross.setAttribute("x2",x(q.week));cross.setAttribute("visibility","visible");
-      return `<b>Week ${q.week} · ${fmt(q.avg)}</b><br>${q.sat} of ${q.week>=50?12:q.week>=48?13:14} sat it · ${q.len}-word quiz`;});
+      return `<b>Week ${q.week} · ${fmt(q.avg)}</b><br>${q.sat} of ${q.week>=49?12:q.week>=48?13:14} sat it · ${q.len}-word quiz`;});
     r.addEventListener("pointerleave",()=>cross.setAttribute("visibility","hidden"));
     r.addEventListener("blur",()=>cross.setAttribute("visibility","hidden"));
   });
