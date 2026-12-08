@@ -223,7 +223,7 @@ footer{font-size:13px;color:var(--ink-3);margin-top:6px}
   </div>
 </section>
 
-<footer>Updated 26 November 2026 with the week 48 quiz. Counts are of words named on post-its, so a word named often is a word many people found hard, not a word many people got wrong.</footer>
+<footer>Updated 8 December 2026 with the week 49 quiz. Counts are of words named on post-its, so a word named often is a word many people found hard, not a word many people got wrong.</footer>
 </div>
 <div id="tip" hidden></div>
 
@@ -233,7 +233,7 @@ const WORDS={ /* T = text word (harvested), A = Academic Word List */
   affect:"A",agency:"T",community:"A",complicity:"T",dehumanize:"T",rebuttal:"T",analyze:"A",authority:"A",conceit:"T",concept:"A",concession:"A",constitute:"A",derive:"A",
   elide:"T",extraction:"T",hermeneutic:"T",imperial:"T",invective:"T",occur:"A",pathologize:"T",persona:"T",
   polemic:"T",policy:"A",quatrain:"T",reciprocity:"T",reticence:"T",significant:"A",subjugation:"T",vary:"A",vindication:"T",
-  compute:"A",testimony:"T",commodity:"T"};
+  compute:"A",testimony:"T",commodity:"T",citation:"T",sectarian:"T"};
 const QUIZZES=[
   {week:35,avg:6.5, sat:9, len:5, named:{concession:2,authority:2,analyze:2}},
   {week:36,avg:5.5, sat:12,len:10,named:{conceit:2,concession:1,authority:1,constitute:1,concept:1,quatrain:1}},
@@ -247,8 +247,9 @@ const QUIZZES=[
   {week:45,avg:5.82,sat:11,len:10,named:{pathologize:3,polemic:2,invective:1,imperial:1,vary:1,concession:1,extraction:1}},
   {week:46,avg:5.85,sat:10,len:10,named:{extraction:2,pathologize:2,affect:2,elide:2,concession:1,polemic:1}},
   {week:47,avg:6.56,sat:9, len:10,named:{elide:3,pathologize:2,complicity:1,dehumanize:1,community:1,rebuttal:1}},
-  {week:48,avg:5.6, sat:10,len:10,named:{elide:3,pathologize:3,compute:2,testimony:1,commodity:1}}];
-const NEW_THIS_WEEK=["compute","testimony","commodity"];   /* words from this week's new set that were named */
+  {week:48,avg:5.6, sat:10,len:10,named:{elide:3,pathologize:3,compute:2,testimony:1,commodity:1}},
+  {week:49,avg:6.75,sat:10,len:8, named:{pathologize:3,compute:3,elide:2,citation:1,sectarian:1}}];
+const NEW_THIS_WEEK=["sectarian"];   /* words from this week's new set that were named */
 /* Flip-card text, from "Word Hoard — sets 1-16 (autumn).xlsx". One entry per sense taught so far.
    The deck shows every word in the top ten (ties included); a word missing here gets no card. */
 const CARDS={
@@ -266,6 +267,7 @@ const CARDS={
   authority:{pos:"noun",senses:[{no:"autoritet / myndighet",def:"the power or right to be obeyed or believed",ex:"Raleigh knew exactly what it cost to answer authority."}],et:"Latin auctoritas, from auctor, ‘originator’. Same root as author: an author has authority over the text."},
   constitute:{pos:"verb",senses:[{no:"utgjøre",def:"be (a part) of a whole; combine to form",ex:"Three quatrains and a couplet constitute a sonnet."}],et:"Latin con + statuere, ‘set up’. Same family: institute, substitute, statute, statue."},
   elide:{pos:"verb",senses:[{no:"utelate / stryke",def:"leave out; pass over",ex:"What does the sentence elide?"}]},
+  compute:{pos:"verb",senses:[{no:"beregne",def:"calculate",ex:"Compute the cost before you call it progress."}]},
   extraction:{pos:"noun",senses:[{no:"utvinning",def:"taking resources out of a place",ex:"Extraction is what both novels are about."}],et:"Latin ex + trahere, ‘to pull out’. Same family: tractor, abstract, contract, subtract."}};
 
 /* ---- helpers ---- */
@@ -332,7 +334,7 @@ $("stats").innerHTML=[
     const q=QUIZZES[+r.dataset.i];
     r.querySelector("title").remove();
     bindTip(r,()=>{cross.setAttribute("x1",x(q.week));cross.setAttribute("x2",x(q.week));cross.setAttribute("visibility","visible");
-      return `<b>Week ${q.week} · ${fmt(q.avg)}</b><br>${q.sat} of ${q.week>=48?13:14} sat it · ${q.len}-word quiz`;});
+      return `<b>Week ${q.week} · ${fmt(q.avg)}</b><br>${q.sat} of ${q.week>=50?12:q.week>=48?13:14} sat it · ${q.len}-word quiz`;});
     r.addEventListener("pointerleave",()=>cross.setAttribute("visibility","hidden"));
     r.addEventListener("blur",()=>cross.setAttribute("visibility","hidden"));
   });
