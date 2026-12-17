@@ -7,6 +7,14 @@ body{margin:0;background:#fff;color:var(--ink);
 font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 -webkit-font-smoothing:antialiased}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px 54px}
+.top{background:#16202e;position:sticky;top:0;z-index:3}
+.wk{scroll-margin-top:52px}
+.top .in{max-width:900px;margin:0 auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:2px}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;align-items:center;
+min-height:44px;padding:0 12px;border-radius:6px}
+.top a:hover{background:#ffffff26}
+.top a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.top a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .band{background:var(--tint);border-bottom:4px solid var(--uink)}
 .band .in{max-width:900px;margin:0 auto;padding:20px 22px 18px}
 .kicker{font-size:13px;letter-spacing:.06em;color:var(--uink);font-weight:700}
@@ -81,7 +89,8 @@ background:var(--tint);border-left:3px solid var(--uink)}
   .next{flex-direction:column} .count{border-right:0;border-bottom:1px solid #f0d9c4;
   padding:0 0 10px;text-align:left;display:flex;gap:10px;align-items:baseline;width:100%}
 }
-</style></head><body><div class="band" style="--tint:#f3f3f3;--uink:#3d4450"><div class="in"><div>
+</style></head><body><nav class="top" aria-label="Weeks"><div class="in"><a href="this-week.html">This week</a><a href="archive.html" aria-current="page">All past weeks</a></div></nav>
+<div class="band" style="--tint:#f3f3f3;--uink:#3d4450"><div class="in"><div>
 <div class="kicker">English 2 · 2026–27</div><h1>Past weeks</h1>
 <div class="dates">Every week so far: what we did, what we read, and what it was for.</div></div></div></div>
 <div class="wrap"><nav class="toc" aria-label="Weeks">

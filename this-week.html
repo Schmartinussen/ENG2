@@ -7,6 +7,14 @@ body{margin:0;background:#fff;color:var(--ink);
 font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 -webkit-font-smoothing:antialiased}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px 54px}
+.top{background:#16202e;position:sticky;top:0;z-index:3}
+.wk{scroll-margin-top:52px}
+.top .in{max-width:900px;margin:0 auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:2px}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;display:inline-flex;align-items:center;
+min-height:44px;padding:0 12px;border-radius:6px}
+.top a:hover{background:#ffffff26}
+.top a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.top a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .band{background:var(--tint);border-bottom:4px solid var(--uink)}
 .band .in{max-width:900px;margin:0 auto;padding:20px 22px 18px}
 .kicker{font-size:13px;letter-spacing:.06em;color:var(--uink);font-weight:700}
@@ -81,7 +89,8 @@ background:var(--tint);border-left:3px solid var(--uink)}
   .next{flex-direction:column} .count{border-right:0;border-bottom:1px solid #f0d9c4;
   padding:0 0 10px;text-align:left;display:flex;gap:10px;align-items:baseline;width:100%}
 }
-</style></head><body><div class="band" style="--tint:#fffbd0;--uink:#5c5400"><div class="in">
+</style></head><body><nav class="top" aria-label="Weeks"><div class="in"><a href="this-week.html" aria-current="page">This week</a><a href="archive.html#w50">‹ Week 50</a><a href="archive.html">All past weeks</a></div></nav>
+<div class="band" style="--tint:#fffbd0;--uink:#5c5400"><div class="in">
 <div class="kicker">English 2 · Week 51 · Unit 2 · Whose story is this?</div>
 <h1>This week</h1>
 <div class="dates">15–17 December 2026</div></div></div>
@@ -115,7 +124,6 @@ background:var(--tint);border-left:3px solid var(--uink)}
 <a href="https://cryptpad.fr" target="_blank" rel="noopener" class="lk"><b>CryptPad</b><span>Where we write. It saves as you type.</span></a>
 <a href="timeline.html" target="_blank" rel="noopener" class="lk"><b>The Timeline</b><span>Everything we have read, and what it sits on top of.</span></a>
 <a href="word-hoard.html" target="_blank" rel="noopener" class="lk"><b>The Word Hoard</b><span>Class averages, the hardest words, flip-cards, and a private tracker for your own scores.</span></a>
-<a href="archive.html" target="_blank" rel="noopener" class="lk"><b>Past weeks</b><span>Every week so far: what we did, what we read, and what it was for.</span></a>
 </div>
 <footer>Images: <a href="https://commons.wikimedia.org/wiki/File%3ARhodes_Colossus_Punch_1892_%28crop%29.jpg" rel="noopener" target="_blank">Edward Linley Sambourne, The Rhodes Colossus, Punch, 1892</a> (public domain, via Wikimedia Commons). Updated 17 December. If something here is wrong or missing, send me a message on Teams.</footer>
 </div></body></html>
